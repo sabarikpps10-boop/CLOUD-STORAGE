@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABARI - Premium Glassmorphic Cloud Storage</title>
+    <!-- Outfit & Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Background Neon Glows -->
+    <div class="glow-bg">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-orange"></div>
+    </div>
+
+    <!-- Main Drag & Drop Zone Wrapper -->
+    <div id="dragDropArea" class="app-wrapper">
+        
+        <!-- Drag & Drop Visual Overlay -->
+        <div id="dropOverlay" class="drop-overlay">
+            <div class="drop-overlay-content glass-panel">
+                <i data-lucide="upload-cloud" class="glow-icon pulse-glow"></i>
+                <h2>Drop files to upload in current folder</h2>
+                <p>Release to initiate secure, encrypted cloud sync</p>
+            </div>
+        </div>
+
+        <!-- Sidebar Panel -->
+        <aside class="sidebar glass-panel">
+            <!-- Brand Logo -->
+            <div class="brand">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="cloud-lightning" class="brand-logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">SABARI</span>
+                    <span class="brand-subtitle">CLOUD VAULT</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-nav="all">
+                        <i data-lucide="folder-closed"></i>
+                        <span>All Files</span>
+                    </li>
+                    <li class="nav-item" data-nav="recents">
+                        <i data-lucide="clock"></i>
+                        <span>Recents</span>
+                    </li>
+                    <li class="nav-item" data-nav="favorites">
+                        <i data-lucide="star"></i>
+                        <span>Favorites</span>
+                    </li>
+                    <li class="nav-item" data-nav="trash">
+                        <i data-lucide="trash-2"></i>
+                        <span>Trash Bin</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Storage Indicator Card -->
+            <div class="storage-card glass-panel">
+                <div class="storage-header">
+                    <div class="storage-info">
+                        <i data-lucide="hard-drive" class="storage-icon"></i>
+                        <span class="storage-title">Vault Space</span>
+                    </div>
+                    <span class="storage-percentage" id="storagePercentText">0%</span>
+                </div>
+                <div class="storage-bar-bg">
+                    <div class="storage-bar-fill" id="storageBarFill" style="width: 0%"></div>
+                </div>
+                <div class="storage-details">
+                    <span id="storageUsedText">0 MB</span>
+                    <span class="storage-total">Unlimited Storage</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Upper Header Block -->
+            <header class="header glass-panel">
+                <!-- Search & Filters -->
+                <div class="search-container glass-panel">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search files, folders, documents...">
+                    <button class="clear-search-btn" id="clearSearch" style="display: none;">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <!-- Global Action Buttons -->
+                <div class="action-buttons">
+                    <button id="addFolderBtn" class="btn btn-secondary glass-btn">
+                        <i data-lucide="folder-plus"></i>
+                        <span>New Folder</span>
+                    </button>
+                    <label for="fileUploadInput" class="btn btn-primary glow-btn">
+                        <i data-lucide="upload-cloud"></i>
+                        <span>Upload File</span>
+                        <input type="file" id="fileUploadInput" multiple style="display: none;">
+                    </label>
+                </div>
+            </header>
+
+            <!-- Dynamic Breadcrumb Trail & Filters -->
+            <section class="navigation-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+                <div class="breadcrumb-trail glass-panel" id="breadcrumbTrail" style="flex-grow: 1;">
+                    <!-- Dynamic trail elements e.g. Root > Projects > UX -->
+                </div>
+                <div class="active-filters-row glass-panel" id="activeFiltersRow" style="display: none; align-items: center; gap: 12px; padding: 6px 12px; font-size: 0.85rem;">
+                    <div id="filterPillsContainer" style="display: flex; align-items: center; gap: 8px;">
+                        <!-- Dynamic filter capsules -->
+                    </div>
+                    <button id="clearAllFiltersBtn" class="btn btn-secondary glass-btn" style="padding: 4px 8px; font-size: 0.72rem; border-color: rgba(255,255,255,0.06); height: 26px;">
+                        <i data-lucide="rotate-ccw" style="width:12px; height:12px;"></i>
+                        <span>Reset Filters</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Category Quick Filters -->
+            <section class="category-grid">
+                <div class="category-card glass-card color-blue" data-category="images">
+                    <div class="card-inner">
+                        <div class="category-icon-wrapper">
+                            <i data-lucide="image"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Images</h3>
+                            <p id="imagesCountText">0 files</p>
+                        </div>
+                        <div class="category-badge" id="imagesSizeText">0 MB</div>
+                    </div>
+                </div>
+                <div class="category-card glass-card color-purple" data-category="documents">
+                    <div class="card-inner">
+                        <div class="category-icon-wrapper">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Documents</h3>
+                            <p id="docsCountText">0 files</p>
+                        </div>
+                        <div class="category-badge" id="docsSizeText">0 MB</div>
+                    </div>
+                </div>
+                <div class="category-card glass-card color-orange" data-category="media">
+                    <div class="card-inner">
+                        <div class="category-icon-wrapper">
+                            <i data-lucide="video"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Media</h3>
+                            <p id="mediaCountText">0 files</p>
+                        </div>
+                        <div class="category-badge" id="mediaSizeText">0 MB</div>
+                    </div>
+                </div>
+                <div class="category-card glass-card color-green" data-category="others">
+                    <div class="card-inner">
+                        <div class="category-icon-wrapper">
+                            <i data-lucide="box"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Others</h3>
+                            <p id="othersCountText">0 files</p>
+                        </div>
+                        <div class="category-badge" id="othersSizeText">0 MB</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic File & Folder Browser Container -->
+            <section class="browser-section glass-panel">
+                <div class="browser-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 class="section-title" id="browserTitle">All Files</h2>
+                    <div class="browser-actions-right" style="display: flex; align-items: center; gap: 12px;">
+                        <button id="emptyTrashBtn" class="btn btn-secondary glass-btn" style="display: none; padding: 6px 14px; font-size: 0.78rem; border-color: rgba(255, 69, 58, 0.15); color: var(--color-magenta); height: 32px;">
+                            <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                            <span>Empty Trash</span>
+                        </button>
+                        <div class="browser-views-toggle" style="display: flex; gap: 4px; background: rgba(0, 0, 0, 0.15); padding: 4px; border-radius: 8px; border: 1px solid var(--glass-border);">
+                            <button class="view-btn active" id="viewGridBtn" title="Grid View">
+                                <i data-lucide="layout-grid"></i>
+                            </button>
+                            <button class="view-btn" id="viewListBtn" title="List View">
+                                <i data-lucide="list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State Message (Toggled inside JS) -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon-container glass-panel">
+                        <i data-lucide="folder-open" class="empty-icon"></i>
+                    </div>
+                    <h3>This folder is empty</h3>
+                    <p>Drag & drop files here, or use the buttons above to get started.</p>
+                </div>
+
+                <!-- Dynamic Grid Display (Folders and Grid Files) -->
+                <div class="browser-grid-view" id="browserGridContainer">
+                    <!-- Folders Section -->
+                    <div class="folder-group" id="folderGroup">
+                        <h4 class="group-title">Folders</h4>
+                        <div class="folder-grid" id="folderGrid">
+                            <!-- Folders list here -->
+                        </div>
+                    </div>
+
+                    <!-- Files Section -->
+                    <div class="file-group" id="fileGroup">
+                        <h4 class="group-title">Files</h4>
+                        <div class="file-grid" id="fileGrid">
+                            <!-- Files grid elements here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic List Display (Alternative Table-based View) -->
+                <div class="browser-list-view" id="browserListContainer" style="display: none;">
+                    <table class="file-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Size</th>
+                                <th>Category</th>
+                                <th>Created</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fileTableBody">
+                            <!-- Table rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals Section -->
+    
+    <!-- Add Folder Modal -->
+    <div id="newFolderModal" class="modal-backdrop">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h3>Create New Folder</h3>
+                <button class="close-modal-btn" id="closeFolderModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="newFolderForm" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="folderNameInput">Folder Name</label>
+                    <input type="text" id="folderNameInput" placeholder="e.g., Creative Assets, Project Deliverables" required autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary glass-btn" id="cancelFolderModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary glow-btn">Create Folder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Simulated Upload Progress Panel -->
+    <div id="uploadProgressModal" class="modal-backdrop">
+        <div class="modal-card glass-panel upload-progress-card">
+            <div class="modal-header">
+                <h3>Syncing with Sabari Cloud Vault...</h3>
+                <span class="upload-badge">SECURE SHA-256</span>
+            </div>
+            <div class="upload-modal-content">
+                <div class="upload-visual">
+                    <div class="orbit-spinner">
+                        <div class="orbit ring-1"></div>
+                        <div class="orbit ring-2"></div>
+                        <div class="orbit ring-3"></div>
+                        <i data-lucide="shield-check" class="shield-success-icon"></i>
+                    </div>
+                </div>
+                <div class="upload-text-info">
+                    <h4 id="uploadFileName">filename.ext</h4>
+                    <span id="uploadFileSize">0 KB</span>
+                </div>
+                <div class="upload-progress-gauge">
+                    <div class="linear-bar-bg">
+                        <div class="linear-bar-fill" id="uploadBarFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span id="uploadPercentText">0% Completed</span>
+                        <span class="upload-status" id="uploadStatusText">Encrypting packets...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div id="toastNotification" class="toast glass-panel">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="toast-icon success-icon" id="toastIcon"></i>
+            <span class="toast-message" id="toastMessage">File sync completed successfully</span>
+        </div>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div id="filePreviewModal" class="modal-backdrop">
+        <div class="modal-card glass-panel preview-modal-card">
+            <div class="modal-header">
+                <h3 id="previewFileTitle">File Preview</h3>
+                <button class="close-modal-btn" id="closePreviewModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="preview-modal-body">
+                <div class="preview-display glass-panel" id="previewDisplayContainer">
+                    <!-- Dynamic preview content goes here -->
+                </div>
+                <div class="preview-info-card">
+                    <div class="preview-info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value" id="previewFileName">filename.ext</span>
+                    </div>
+                    <div class="preview-info-row">
+                        <span class="info-label">Size</span>
+                        <span class="info-value" id="previewFileSize">0 KB</span>
+                    </div>
+                    <div class="preview-info-row">
+                        <span class="info-label">Type</span>
+                        <span class="info-value" id="previewFileType">PNG</span>
+                    </div>
+                    <div class="preview-info-row">
+                        <span class="info-label">Created At</span>
+                        <span class="info-value" id="previewFileCreated">May 31, 2026</span>
+                    </div>
+                </div>
+                <div class="modal-actions preview-modal-actions">
+                    <button type="button" class="btn btn-secondary glass-btn" id="closePreviewBtn">Close View</button>
+                    <a href="#" id="previewDownloadBtn" class="btn btn-primary glow-btn" download>
+                        <i data-lucide="download"></i>
+                        <span>Download</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>
